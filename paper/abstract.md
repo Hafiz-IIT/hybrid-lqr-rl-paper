@@ -1,3 +1,5 @@
 # Abstract
 
-This work proposes a hybrid control decomposition in which an interpretable linear feedback law supplies a baseline action and a learned residual supplies a correction. The repository currently demonstrates the decomposition in a deterministic scalar setting and defines a path toward controlled comparisons against the baseline alone.
+This manuscript frames a future study of transparent linear feedback augmented by a bounded nonlinear residual. The current companion implementation is a scalar proportional-feedback simulation with a fixed cubic residual; it does not solve an LQR problem or train a reinforcement-learning policy. The present artifact is a reproducible starting point for matched-baseline control experiments, not evidence of robust robot autonomy.
+
+**Status:** manuscript in preparation; no formal stability or robotic validation results are claimed.
