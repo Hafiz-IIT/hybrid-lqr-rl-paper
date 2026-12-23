@@ -1,1 +1,1 @@
-Manuscript and reproducibility scaffold for hybrid LQR-style prior plus learned-residual control.
+Manuscript and experiment-protocol scaffold for linear feedback with bounded nonlinear residual control.
