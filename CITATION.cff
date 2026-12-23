@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Hybrid LQR + RL Control — Research Manuscript"
+title: "Linear Feedback with Bounded Nonlinear Residual Control — Research Manuscript"
 type: software
 authors:
   - family-names: "Ali"
