@@ -1,4 +1,4 @@
-# Hybrid Control Architectures: Merging LQR and Deep RL for Robust Robot Autonomy
+# Linear Feedback with Bounded Nonlinear Residual Control
 
 **Status: manuscript in preparation; not submitted or published.**
 
