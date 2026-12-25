@@ -3,6 +3,23 @@
   "status": "not_run",
   "results_available": false,
   "data_type": "synthetic_scalar_plant",
-  "required_metrics": ["cumulative_cost", "terminal_error", "peak_state", "saturation_fraction", "divergence_rate"],
-  "notes": "Current code is proportional feedback plus a fixed cubic residual; no deep-RL or LQR claim."
+  "required_metrics": [
+    "cumulative_cost",
+    "terminal_error",
+    "peak_state",
+    "saturation_fraction",
+    "divergence_rate"
+  ],
+  "notes": [
+    "Scalar synthetic plant only.",
+    "Residual is fixed and hand-designed; no learned RL policy is implemented.",
+    "Saturated unconstrained LQR rollout is not constrained-optimal.",
+    "Broad frozen multi-condition sweep and independent reproduction remain outstanding.",
+    "No formal stability, safety, physical-system, or robotics claim is made."
+  ],
+  "implemented_methods": [
+    "scalar_discrete_lqr_riccati_iteration",
+    "fixed_bounded_cubic_residual",
+    "matched_saturated_rollout_comparison"
+  ]
 }
