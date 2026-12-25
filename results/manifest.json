@@ -1,7 +1,7 @@
 {
   "study": "hybrid-nominal-residual-control",
-  "status": "not_run",
-  "results_available": false,
+  "status": "matched_synthetic_sweep_completed",
+  "results_available": true,
   "data_type": "synthetic_scalar_plant",
   "required_metrics": [
     "cumulative_cost",
@@ -21,5 +21,26 @@
     "scalar_discrete_lqr_riccati_iteration",
     "fixed_bounded_cubic_residual",
     "matched_saturated_rollout_comparison"
-  ]
+  ],
+  "executed_experiment": {
+    "id": "scalar_hybrid_vs_lqr_576_condition_v1",
+    "canonical_code_repository": "https://github.com/Hafiz-IIT/hybrid-lqr-rl-control",
+    "workflow_run": "https://github.com/Hafiz-IIT/hybrid-lqr-rl-control/actions/runs/51772814479",
+    "artifact_name": "hybrid-lqr-matched-sweep",
+    "conditions": 576,
+    "failures": 0,
+    "hybrid_lower_cost_conditions": 154,
+    "hybrid_lower_cost_rate": 0.2673611111111111,
+    "mean_hybrid_cost": 2.4834588914996476,
+    "mean_lqr_cost": 2.4367598307743257,
+    "mean_paired_cost_delta": 0.04669906072532181,
+    "median_paired_cost_delta": 0.010240347521828841,
+    "min_paired_cost_delta": -0.10341292897787113,
+    "max_paired_cost_delta": 0.5507182965418291,
+    "limitations": [
+      "synthetic scalar grid only",
+      "fixed hand-designed residual",
+      "finite-horizon cost, not stability"
+    ]
+  }
 }
