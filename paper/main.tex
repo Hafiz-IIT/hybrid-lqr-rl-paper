@@ -31,8 +31,29 @@ The residual is a deterministic hand-designed function, not a trained policy. Bo
 \section{Evaluation protocol}
 The comparator reports cumulative quadratic cost, terminal absolute state, peak absolute state, saturation fraction, and Riccati residual/iteration diagnostics. The research evaluation must use a frozen grid of initial states, plant coefficients, disturbance levels, and cost weights. All conditions, including divergence or unfavorable cases, must be retained. No parameter should be selected after inspecting held-out results.
 
-\section{Results and evidence status}
-The scalar Riccati solver and matched rollout comparator are implemented in the companion repository. A broad frozen multi-condition sweep and independent reproduction have not yet been completed; no performance superiority is claimed in this manuscript.
+\section{Results}
+The companion repository executed the matched-condition sweep in CI (workflow run 51772814479). The grid contained 576 combinations of plant coefficients, initial states, constant disturbances, and quadratic cost weights. All 576 conditions completed without numerical failures. The fixed-residual hybrid controller achieved lower cost than the LQR baseline in 154/576 conditions (26.74%). Mean hybrid cost was 2.48346 versus 2.43676 for LQR, giving a mean paired cost difference of +0.04670 (positive favors LQR). The median paired difference was +0.01024. The minimum and maximum paired differences were -0.10341 and +0.55072.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+Metric & 576-condition result \\
+\midrule
+Conditions completed / failures & 576 / 0 \\
+Hybrid lower-cost conditions & 154 / 576 (26.74\%) \\
+Mean hybrid cost & 2.48346 \\
+Mean LQR cost & 2.43676 \\
+Mean paired cost difference (hybrid $-$ LQR) & +0.04670 \\
+Median paired cost difference & +0.01024 \\
+Minimum / maximum paired difference & -0.10341 / +0.55072 \\
+\bottomrule
+\end{tabular}
+\caption{Matched synthetic scalar-control grid. Positive paired differences favor LQR.}
+\label{tab:lqr_sweep}
+\end{table}
+
+The fixed cubic residual is not beneficial on average in this declared grid and is substantially worse in some conditions. This is a negative result for the chosen residual design. It should not be generalized to learned residual policies or other plants. The experiment is a finite-horizon synthetic grid, not a population sample or formal stability analysis. The full condition-level output is archived in the companion repository's [CI run](https://github.com/Hafiz-IIT/hybrid-lqr-rl-control/actions/runs/51772814479).
 
 \section{Limitations}
 The plant is one-dimensional and synthetic. The fixed residual is not reinforcement learning. The unconstrained Riccati solution followed by actuator clipping is not a constrained-optimal controller. The experiment does not establish robustness to stochastic disturbances, stability over a broad plant family, or physical-system performance. A low finite-horizon cost is not a formal stability certificate.
