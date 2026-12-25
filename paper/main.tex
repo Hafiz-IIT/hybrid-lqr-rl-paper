@@ -2,33 +2,47 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{hyperref}
-\title{Hybrid Linear Feedback with a Fixed Residual: A Research Protocol for Robotic Control}
+\title{Matched Scalar LQR and Fixed-Residual Control: An Executable Synthetic Benchmark}
 \author{Syed Hafiz Ali}
 \date{Research manuscript in preparation}
 \begin{document}
 \maketitle
 \begin{abstract}
-We formulate an experimental study of hybrid control in which a transparent scalar linear-feedback baseline is augmented by a fixed, bounded cubic residual term. The companion repository implements this deterministic residual on a synthetic plant; it does not yet implement a learned residual policy or deep reinforcement learning, solve a Riccati equation, or establish robustness or stability.
+This manuscript specifies a matched comparison between a discrete-time scalar linear-quadratic regulator and a hybrid controller that adds a fixed bounded cubic residual. The companion implementation now includes a scalar algebraic Riccati solver, an unconstrained LQR gain, and a rollout comparator that applies the same actuator saturation and quadratic cost weights to both controllers. The residual remains hand-designed; no learned reinforcement-learning policy is implemented in this repository. The plant is synthetic and scalar. No broad empirical advantage, formal stability guarantee, physical-system validation, or robotic result is claimed. The research question is whether the fixed residual improves finite-horizon cost and state behavior over a transparent LQR reference across a preregistered plant and disturbance grid.
 \end{abstract}
-\section{Introduction}
-Hybrid control designs can retain a conventional controller while learning a residual correction; this pattern has been demonstrated in robot manipulation \cite{johannink2019residual}. Continuous-control RL also benefits from being interpreted through optimization and control perspectives \cite{recht2019tour}. Recent surveys emphasize the need for principled evaluation of real-world robotic DRL \cite{tang2025survey}.
+\section{Motivation}
+Structured control offers inspectable behavior and explicit objective functions. Residual formulations have been studied in robot manipulation \cite{johannink2019residual}; however, a residual should be compared with a valid nominal controller rather than an unspecified proportional-gain heuristic. This work narrows the question to a scalar synthetic system and implements a discrete-time LQR comparator.
 
-The repository establishes a transparent starting point for testing hybrid control hypotheses; claims about deep-RL-enabled robustness remain future work. Hybrid control architectures seek to combine structured control with adaptive function approximation. A nominal controller can provide an inspectable reference action, while a residual policy may compensate for unmodelled dynamics. The interaction must be evaluated rather than assumed beneficial.
-\section{Architecture}
-The proposed architecture is $u_t=\operatorname{sat}(u_{\mathrm{LQR}}(x_t)+\operatorname{clip}(\pi_\theta(x_t),-\rho,\rho))$. In the current prototype, the nominal term is scalar proportional feedback and the residual is a fixed cubic function. This is an executable scaffold only.
-\section{Experimental questions}
-Does the hybrid controller improve finite-horizon cost over the nominal baseline under model mismatch? How do residual bounds and action saturation affect tracking, peak state, and failure frequency?
-\section{Evaluation design}
-Compare prior-only, residual-only diagnostic, and hybrid policies under matched initial conditions and disturbances. Sweep plant parameters, residual bounds, and action limits. Report cumulative cost, terminal error, peak state, saturation rate, and divergence rate.
-\section{Results}
-No comparative results are claimed in this draft. Populate this section only after the full experiment matrix has been executed.
+\section{Plant and LQR baseline}
+Consider
+\[
+x_{t+1}=a x_t+b u_t+w_t,\qquad J=\sum_{t=0}^{T-1}(q x_t^2+r u_t^2),
+\]
+where $q>0$, $r>0$, and $w_t$ is a declared disturbance. The scalar discrete algebraic Riccati iteration computes a stabilizing candidate solution when the iteration converges for the selected plant and weights. The unconstrained feedback gain is evaluated under the same actuator saturation as the hybrid controller. Saturation means this rollout is not generally the optimal solution to the constrained control problem.
+
+\section{Hybrid controller}
+The implemented hybrid controller composes the nominal feedback with a fixed bounded cubic residual:
+\[
+u_t=\operatorname{sat}\left(u_{\mathrm{LQR}}(x_t)+
+\operatorname{clip}(c x_t^3,-\rho,\rho)\right).
+\]
+The residual is a deterministic hand-designed function, not a trained policy. Both controllers are evaluated with identical initial state, plant coefficients, constant disturbance, horizon, and quadratic cost weights.
+
+\section{Evaluation protocol}
+The comparator reports cumulative quadratic cost, terminal absolute state, peak absolute state, saturation fraction, and Riccati residual/iteration diagnostics. The research evaluation must use a frozen grid of initial states, plant coefficients, disturbance levels, and cost weights. All conditions, including divergence or unfavorable cases, must be retained. No parameter should be selected after inspecting held-out results.
+
+\section{Results and evidence status}
+The scalar Riccati solver and matched rollout comparator are implemented in the companion repository. A broad frozen multi-condition sweep and independent reproduction have not yet been completed; no performance superiority is claimed in this manuscript.
+
 \section{Limitations}
-A scalar simulator cannot establish robot autonomy. Action clipping does not prove stability. A fixed nonlinear residual is not deep RL. Future work requires a valid LQR design, a trained policy, robust baselines, and formal or empirical stability analysis.
+The plant is one-dimensional and synthetic. The fixed residual is not reinforcement learning. The unconstrained Riccati solution followed by actuator clipping is not a constrained-optimal controller. The experiment does not establish robustness to stochastic disturbances, stability over a broad plant family, or physical-system performance. A low finite-horizon cost is not a formal stability certificate.
+
 \section{Conclusion}
-The repository establishes a transparent starting point for testing hybrid control hypotheses; claims about deep-RL-enabled robustness remain future work.
+The repository now supports an executable matched comparison between a scalar LQR reference and a fixed-residual hybrid controller. The scientific question remains open until the frozen experiment matrix is run, reported with uncertainty, and independently reproduced.
+
 \begin{thebibliography}{9}
 \bibitem{johannink2019residual} T. Johannink et al. Residual Reinforcement Learning for Robot Control. \textit{Proceedings of the IEEE International Conference on Robotics and Automation}, 2019. DOI: \href{https://doi.org/10.1109/ICRA.2019.8794127}{10.1109/ICRA.2019.8794127}.
 \bibitem{recht2019tour} B. Recht. A Tour of Reinforcement Learning: The View from Continuous Control. \textit{Annual Review of Control, Robotics, and Autonomous Systems}, 2:253--279, 2019. DOI: \href{https://doi.org/10.1146/annurev-control-053018-023825}{10.1146/annurev-control-053018-023825}.
-\bibitem{tang2025survey} C. Tang, B. Abbatematteo, J. Hu, R. Chandra, R. Martín-Martín, and P. Stone. Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes. \textit{Annual Review of Control, Robotics, and Autonomous Systems}, 8:153--188, 2025. DOI: \href{https://doi.org/10.1146/annurev-control-030323-022510}{10.1146/annurev-control-030323-022510}.
+\bibitem{tang2025survey} C. Tang et al. Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes. \textit{Annual Review of Control, Robotics, and Autonomous Systems}, 8:153--188, 2025. DOI: \href{https://doi.org/10.1146/annurev-control-030323-022510}{10.1146/annurev-control-030323-022510}.
 \end{thebibliography}
 \end{document}
