@@ -7,7 +7,8 @@
 | Matched LQR/fixed-residual rollout comparison is implemented | Demonstrated in code | Same plant, disturbance, horizon, saturation and cost weights |
 | Fixed bounded cubic residual is implemented | Demonstrated in code | Hand-designed deterministic residual |
 | Learned RL residual is implemented | No | No trained policy in this repository |
-| Hybrid controller improves performance across a plant family | Not established | Frozen multi-condition sweep not complete |
+| Fixed cubic residual improves cost across the declared 576-condition grid | Not supported | Lower cost in 26.74% of conditions; mean cost worse than LQR |
+| Scalar Riccati/LQR comparator is exercised over a 576-condition synthetic grid | Demonstrated in CI | Grid-specific finite-horizon result only |
 | Formal stability or safety guarantee | Not claimed | Finite-horizon simulation only |
 | Physical or robotic validation | Not established | Synthetic scalar plant only |
 | Peer-reviewed publication or arXiv submission | No | Manuscript in preparation |
