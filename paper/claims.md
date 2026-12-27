@@ -12,3 +12,4 @@
 | Formal stability or safety guarantee | Not claimed | Finite-horizon simulation only |
 | Physical or robotic validation | Not established | Synthetic scalar plant only |
 | Peer-reviewed publication or arXiv submission | No | Manuscript in preparation |
+| A post-hoc common cost J_common = sum(x_t^2 + 0.1*u_t^2) is reported on all 576 conditions | Demonstrated in CI | Shared metric formula with residual-RL study; different plant/condition grids and action limits; not a direct comparison |
