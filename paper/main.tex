@@ -53,8 +53,17 @@ Minimum / maximum paired difference & -0.10341 / +0.55072 \\
 \label{tab:lqr_sweep}
 \end{table}
 
-The fixed cubic residual is not beneficial on average in this declared grid and is substantially worse in some conditions. This is a negative result for the chosen residual design. It should not be generalized to learned residual policies or other plants. The experiment is a finite-horizon synthetic grid, not a population sample or formal stability analysis. The full condition-level output is archived in the companion repository's [CI run](https://github.com/Hafiz-IIT/hybrid-lqr-rl-control/actions/runs/51772814479).
+The fixed cubic residual is not beneficial on average in this declared grid and is substantially worse in some conditions. This is a negative result for the chosen residual design. It should not be generalized to learned residual policies or other plants. The experiment is a finite-horizon synthetic grid, not a population sample or formal stability analysis. The full condition-level output is archived in the companion repository's [CI run](https://github.com/Hafiz-IIT/hybrid-lqr-rl-control/actions/runs/51772814479). The post-hoc shared-cost diagnostic is archived in [CI run 52159719208](https://github.com/Hafiz-IIT/hybrid-lqr-rl-control/actions/runs/52159719208).
 
+
+\section{Shared external quadratic cost}
+For a limited metric-level connection to the companion tabular residual-RL study, we additionally report
+\[
+J_{\mathrm{common}}=\sum_{t=0}^{T-1}(x_t^2+0.1u_t^2),
+\]
+using each controller's actually applied input. This is a post-hoc common metric; the LQR sweep's controller-specific $q,r$ values vary across conditions and the controllers were not optimized for this single fixed metric.
+
+Across the same 576 matched conditions, mean $J_{\mathrm{common}}$ was 1.72742 for the fixed-residual hybrid and 1.70367 for LQR, giving a mean paired difference of $+0.02375$ (positive favors LQR). The residual-RL companion study uses the same cost formula but different plant/condition grids; its total nominal-plus-residual input can reach 1.25, while this study caps total action at 1.0. The common formula supports metric-level interpretation only: the studies are not a direct head-to-head comparison and must not be pooled. See the companion [residual-RL manuscript](https://github.com/Hafiz-IIT/residual-rl-linear-priors-paper).
 \section{Limitations}
 The plant is one-dimensional and synthetic. The fixed residual is not reinforcement learning. The unconstrained Riccati solution followed by actuator clipping is not a constrained-optimal controller. The experiment does not establish robustness to stochastic disturbances, stability over a broad plant family, or physical-system performance. A low finite-horizon cost is not a formal stability certificate.
 
