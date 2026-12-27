@@ -27,3 +27,8 @@ Requires LaTeX with geometry, AMS math, booktabs and hyperref packages.
 Scalar synthetic finite-horizon comparison only. The residual is fixed, not learned. The saturated unconstrained LQR rollout is not constrained-optimal. No formal stability, physical-system or robotics claim is made.
 
 Companion code: https://github.com/Hafiz-IIT/hybrid-lqr-rl-control
+
+
+## Shared external cost metric
+
+The 576-condition sweep also reports the post-hoc common metric J_common = sum(x_t^2 + 0.1*u_t^2). Mean hybrid common cost was 1.72742; mean LQR common cost was 1.70367; paired difference was +0.02375 (positive favors LQR). The same formula appears in the companion residual-RL study, but the plant/condition grids and total-action limits differ; this is not a direct controller comparison. [CI run 52159719208](https://github.com/Hafiz-IIT/hybrid-lqr-rl-control/actions/runs/52159719208).
