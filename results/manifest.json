@@ -15,7 +15,8 @@
     "Residual is fixed and hand-designed; no learned RL policy is implemented.",
     "Saturated unconstrained LQR rollout is not constrained-optimal.",
     "Broad frozen multi-condition sweep and independent reproduction remain outstanding.",
-    "No formal stability, safety, physical-system, or robotics claim is made."
+    "No formal stability, safety, physical-system, or robotics claim is made.",
+    "A post-hoc common external quadratic cost is reported in workflow run 52159719208; it matches the formula in the companion residual-RL study but does not make the two studies directly comparable."
   ],
   "implemented_methods": [
     "scalar_discrete_lqr_riccati_iteration",
@@ -41,6 +42,20 @@
       "synthetic scalar grid only",
       "fixed hand-designed residual",
       "finite-horizon cost, not stability"
-    ]
+    ],
+    "common_external_cost": {
+      "definition": "sum(x_t^2 + 0.1*u_t^2), using each controller's actually applied action",
+      "workflow_run": "https://github.com/Hafiz-IIT/hybrid-lqr-rl-control/actions/runs/52159719208",
+      "mean_hybrid": 1.727421818937986,
+      "mean_lqr": 1.7036729188351594,
+      "mean_paired_delta_hybrid_minus_lqr": 0.02374890010282659,
+      "condition_count": 576,
+      "limitations": [
+        "post-hoc metric; controller-specific q/r values vary across conditions",
+        "companion residual-RL study uses different plant and condition grids",
+        "total-action limits differ between studies",
+        "not a direct head-to-head comparison; do not pool"
+      ]
+    }
   }
 }
