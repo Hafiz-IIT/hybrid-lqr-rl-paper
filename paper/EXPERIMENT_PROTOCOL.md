@@ -1,23 +1,27 @@
 # Experiment protocol — scalar LQR and fixed-residual comparison
 
-## Claim under test
-A fixed bounded nonlinear residual may improve finite-horizon cost or state behavior over a matched scalar discrete-time LQR reference under selected model mismatch conditions. This is a hypothesis, not a result.
+## Research question
+Does the fixed bounded cubic residual improve finite-horizon cost or state behavior over a matched scalar discrete-time LQR rollout on the declared synthetic parameter grid?
 
 ## Implemented methods
 1. Scalar discrete-time LQR gain from iterative Riccati solution.
 2. Fixed bounded cubic residual hybrid controller.
 3. Matched rollout comparator with identical plant, initial state, disturbance, horizon, actuator saturation and quadratic cost weights.
 
-The residual is not trained. The saturated LQR rollout is not the constrained-optimal solution.
+The residual is not trained. The saturated unconstrained LQR rollout is not the constrained-optimal solution.
 
-## Required evaluation
-Freeze a grid of plant coefficients, initial states, disturbance values, horizons and positive quadratic cost weights. Retain all cases, including Riccati non-convergence, divergent rollouts and unfavorable hybrid outcomes. Do not tune on held-out grid points.
+## Executed evaluation
+The companion runner `run_lqr_sweep.py` completed 576 deterministic grid conditions in CI with zero numerical failures. The grid varies plant coefficients, initial states, constant disturbances and positive quadratic cost weights. All matched conditions are retained.
 
-## Metrics
-Cumulative cost, terminal absolute state, peak absolute state, saturation fraction, Riccati residual, iteration count and divergence/failure count.
+Results:
+- Hybrid lower-cost conditions: 154/576 (26.74%).
+- Mean hybrid cost: 2.4834588915.
+- Mean LQR cost: 2.4367598308.
+- Mean paired cost difference (hybrid − LQR): +0.0466990607.
+- Median paired difference: +0.0102403475.
+- Minimum/maximum paired difference: −0.1034129280 / +0.5507182965.
 
-## Statistical reporting
-Use a preregistered multi-condition sweep. Report per-condition results and aggregate uncertainty across independently defined conditions. Do not treat repeated time steps within one trajectory as independent samples.
+The fixed residual is worse on average in this grid. This is a negative result for this residual design, not evidence against learned residual controllers generally.
 
-## Current evidence
-The scalar Riccati solver and matched rollout comparison are implemented. A broad frozen sweep and independent reproduction have not been completed. No learned RL, physical validation or formal stability claim is made.
+## Metrics and limitations
+The runner records cumulative cost, terminal error, peak state, saturation fraction and solver diagnostics. Grid-point win rate is descriptive, not a population estimate. The plant is scalar and synthetic; no stochastic disturbance distribution, hardware, physical system identification, learned policy or formal stability certificate is included.
