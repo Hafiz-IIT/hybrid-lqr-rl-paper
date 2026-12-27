@@ -25,3 +25,8 @@ The fixed residual is worse on average in this grid. This is a negative result f
 
 ## Metrics and limitations
 The runner records cumulative cost, terminal error, peak state, saturation fraction and solver diagnostics. Grid-point win rate is descriptive, not a population estimate. The plant is scalar and synthetic; no stochastic disturbance distribution, hardware, physical system identification, learned policy or formal stability certificate is included.
+
+
+## Shared external cost metric
+
+A post-hoc common metric, J_common = sum(x_t^2 + 0.1*u_t^2), was calculated from each controller's actual applied action on the same 576 matched conditions. Mean hybrid common cost was 1.72742, mean LQR common cost was 1.70367, and the paired hybrid-minus-LQR difference was +0.02375 (positive favors LQR). This metric links its definition to the companion residual-RL study, but the studies use different plant/condition grids and action limits and are not a direct head-to-head comparison.
